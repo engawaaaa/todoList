@@ -1,7 +1,7 @@
 'use client'
 
 import Header from '@/components/Header'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, Suspense } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
@@ -50,7 +50,7 @@ const STATUS_OPTIONS = [
   'お見送り',
 ]
 
-export default function CompanyDetailPage() {
+function CompanyDetailContent() {
   const params = useParams()
   const router = useRouter()
   const companyId = Number(params.id)
@@ -424,5 +424,13 @@ export default function CompanyDetailPage() {
         </div>
       </section>
     </main>
+  )
+}
+
+export default function CompanyDetailPage() {
+  return (
+    <Suspense fallback={<p className="text-center mt-10">読み込み中...</p>}>
+      <CompanyDetailContent />
+    </Suspense>
   )
 }
